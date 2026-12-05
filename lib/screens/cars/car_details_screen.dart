@@ -1,4 +1,7 @@
+import 'dart:convert';
+
 import 'package:flutter/material.dart';
+import '../../data/backend.dart';
 import '../../data/mock_data.dart';
 import '../../theme/app_theme.dart';
 import '../maintenance/maintenance_history_screen.dart';
@@ -31,6 +34,16 @@ class _CarDetailsScreenState extends State<CarDetailsScreen> {
     );
 
     if (confirmed == true) {
+      try {
+        await Backend.deleteCar(widget.car['id']);
+      } catch (error) {
+        if (!mounted) return;
+        ScaffoldMessenger.of(context).showSnackBar(
+          SnackBar(content: Text(backendErrorMessage(error))),
+        );
+        return;
+      }
+
       MockData.mockCars.removeWhere((c) => c['id'] == widget.car['id']);
       if (!mounted) return;
       Navigator.pop(context);
@@ -58,18 +71,24 @@ class _CarDetailsScreenState extends State<CarDetailsScreen> {
                       Container(
                         height: 180,
                         width: double.infinity,
+                        clipBehavior: Clip.antiAlias,
                         decoration: BoxDecoration(
                           color: AppColors.cardBackground,
                           borderRadius: BorderRadius.circular(16),
                           border: Border.all(color: AppColors.primaryAction, width: 1.5),
                         ),
-                        child: const Center(
-                          child: Icon(
-                            Icons.directions_car,
-                            size: 80,
-                            color: AppColors.primaryAction,
-                          ),
-                        ),
+                        child: car['imageData'] == null
+                            ? const Center(
+                                child: Icon(
+                                  Icons.directions_car,
+                                  size: 80,
+                                  color: AppColors.primaryAction,
+                                ),
+                              )
+                            : Image.memory(
+                                base64Decode(car['imageData'].toString()),
+                                fit: BoxFit.cover,
+                              ),
                       ),
                       
                       const SizedBox(height: 24),

@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 
+import '../../data/backend.dart';
 import '../../data/mock_data.dart';
 import '../../data/request_mapping.dart';
 import '../../theme/app_theme.dart';
@@ -51,6 +52,15 @@ class _MechanicRequestsScreenState extends State<MechanicRequestsScreen> {
     setState(() {
       writeRequestStatus(request, updatedRequest.status);
     });
+
+    try {
+      await Backend.syncRequest(request);
+    } catch (error) {
+      if (!mounted) return;
+      ScaffoldMessenger.of(context).showSnackBar(
+        SnackBar(content: Text(backendErrorMessage(error))),
+      );
+    }
   }
 
   @override

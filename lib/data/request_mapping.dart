@@ -85,7 +85,7 @@ void writeRequestStatus(Map<String, dynamic> request, RequestStatus status) {
   }
 
   MockData.mockMaintenanceRecords.add(<String, dynamic>{
-    'id': DateTime.now().millisecondsSinceEpoch.toString(),
+    'id': DateTime.now().millisecondsSinceEpoch,
     'carId': request['carId'],
     'requestId': request['id'],
     'title': request['serviceType']?.toString() ?? '',

@@ -1,3 +1,5 @@
+import 'dart:convert';
+
 import 'package:flutter/material.dart';
 import '../../data/mock_data.dart';
 import '../../theme/app_theme.dart';
@@ -55,17 +57,27 @@ class _MyCarsScreenState extends State<MyCarsScreen> {
                             ),
                             child: Row(
                               children: [
-                                Container(
-                                  padding: const EdgeInsets.all(8),
-                                  decoration: BoxDecoration(
-                                    border: Border.all(color: AppColors.primaryAction),
-                                    borderRadius: BorderRadius.circular(8),
-                                  ),
-                                  child: const Icon(
-                                    Icons.directions_car_outlined,
-                                    color: AppColors.primaryAction,
-                                    size: 28,
-                                  ),
+                                ClipRRect(
+                                  borderRadius: BorderRadius.circular(8),
+                                  child: car['imageData'] == null
+                                      ? Container(
+                                          padding: const EdgeInsets.all(8),
+                                          decoration: BoxDecoration(
+                                            border: Border.all(color: AppColors.primaryAction),
+                                            borderRadius: BorderRadius.circular(8),
+                                          ),
+                                          child: const Icon(
+                                            Icons.directions_car_outlined,
+                                            color: AppColors.primaryAction,
+                                            size: 28,
+                                          ),
+                                        )
+                                      : Image.memory(
+                                          base64Decode(car['imageData'].toString()),
+                                          width: 44,
+                                          height: 44,
+                                          fit: BoxFit.cover,
+                                        ),
                                 ),
                                 const SizedBox(width: 16),
                                 Expanded(

@@ -1,52 +1,128 @@
 import 'package:flutter/material.dart';
 
+import '../../data/mock_data.dart';
 import '../../theme/app_theme.dart';
 
 class NotificationsScreen extends StatelessWidget {
   const NotificationsScreen({super.key});
 
-  static const List<_NotificationItem> _items = <_NotificationItem>[
-    _NotificationItem(
-      title: 'تم إنشاء الطلب',
-      message: 'طلب الصيانة وصل للورشة وفي انتظار القبول.',
-      icon: Icons.receipt_long_outlined,
-      color: AppColors.primaryAction,
-    ),
-    _NotificationItem(
-      title: 'تم قبول الطلب',
-      message: 'الورشة قبلت الطلب وحددت ميعاد الصيانة.',
-      icon: Icons.check_circle_outline,
-      color: AppColors.successStatus,
-    ),
-    _NotificationItem(
-      title: 'تم رفض الطلب',
-      message: 'الورشة اعتذرت عن الطلب، تقدر تختار ورشة تانية.',
-      icon: Icons.cancel_outlined,
-      color: AppColors.primaryAction,
-    ),
-    _NotificationItem(
-      title: 'تم إكمال الطلب',
-      message: 'العربية خلصت، والسجل اتضاف لتفاصيل العربية.',
-      icon: Icons.task_alt,
-      color: AppColors.successStatus,
-    ),
-  ];
+  List<_NotificationItem> _itemsForCurrentUser() {
+    final Map<String, dynamic>? user = MockData.currentUser;
+    if (user == null) {
+      return <_NotificationItem>[];
+    }
+
+    final String phone = (user['phone'] ?? '').toString();
+    final bool isMechanic = user['userType'] == 'mechanic';
+
+    final List<Map<String, dynamic>> requests =
+        List<Map<String, dynamic>>.of(MockData.mockRequests)
+          ..sort((Map<String, dynamic> a, Map<String, dynamic> b) {
+            return (b['createdAt'] ?? '').toString().compareTo(
+              (a['createdAt'] ?? '').toString(),
+            );
+          });
+
+    final List<_NotificationItem> items = <_NotificationItem>[];
+
+    for (final Map<String, dynamic> request in requests) {
+      final bool mine = isMechanic
+          ? (request['mechanicPhone'] ?? '').toString() == phone
+          : (request['ownerPhone'] ?? '').toString() == phone;
+      if (!mine) {
+        continue;
+      }
+
+      items.add(
+        _itemFor(
+          status: (request['status'] ?? '').toString(),
+          service: (request['serviceType'] ?? '').toString(),
+          isMechanic: isMechanic,
+        ),
+      );
+    }
+
+    return items;
+  }
+
+  _NotificationItem _itemFor({
+    required String status,
+    required String service,
+    required bool isMechanic,
+  }) {
+    switch (status) {
+      case 'pending':
+        return _NotificationItem(
+          title: isMechanic ? 'طلب جديد' : 'تم إنشاء الطلب',
+          message: isMechanic
+              ? 'وصلك طلب $service وفي انتظار ردك.'
+              : 'طلب $service وصل للورشة وفي انتظار القبول.',
+          icon: Icons.receipt_long_outlined,
+          color: AppColors.warningStatus,
+        );
+      case 'accepted':
+        return _NotificationItem(
+          title: isMechanic ? 'قبلت الطلب' : 'تم قبول الطلب',
+          message: isMechanic
+              ? 'قبلت طلب $service.'
+              : 'الورشة قبلت طلب $service.',
+          icon: Icons.check_circle_outline,
+          color: AppColors.successStatus,
+        );
+      case 'rejected':
+        return _NotificationItem(
+          title: isMechanic ? 'رفضت الطلب' : 'تم رفض الطلب',
+          message: isMechanic
+              ? 'رفضت طلب $service.'
+              : 'الورشة اعتذرت عن طلب $service، تقدر تختار ورشة تانية.',
+          icon: Icons.cancel_outlined,
+          color: AppColors.primaryAction,
+        );
+      case 'completed':
+        return _NotificationItem(
+          title: isMechanic ? 'أكملت الطلب' : 'تم إكمال الطلب',
+          message: isMechanic
+              ? 'أكملت طلب $service، والسجل اتضاف للعربية.'
+              : 'طلب $service خلص، والسجل اتضاف لتفاصيل العربية.',
+          icon: Icons.task_alt,
+          color: AppColors.successStatus,
+        );
+      default:
+        return _NotificationItem(
+          title: 'تحديث طلب',
+          message: 'حالة طلب $service اتغيرت.',
+          icon: Icons.notifications_none,
+          color: AppColors.primaryAction,
+        );
+    }
+  }
 
   @override
   Widget build(BuildContext context) {
+    final List<_NotificationItem> items = _itemsForCurrentUser();
+
     return Directionality(
       textDirection: TextDirection.rtl,
       child: Scaffold(
         appBar: AppBar(title: const Text('الإشعارات')),
         body: SafeArea(
-          child: ListView.separated(
-            padding: const EdgeInsets.all(AppMetrics.gutter),
-            itemCount: _items.length,
-            separatorBuilder: (BuildContext context, int index) =>
-                const SizedBox(height: 12),
-            itemBuilder: (BuildContext context, int index) =>
-                _NotificationCard(item: _items[index]),
-          ),
+          child: items.isEmpty
+              ? Center(
+                  child: Text(
+                    'مفيش إشعارات لحد دلوقتي.',
+                    style: AppText.body.copyWith(
+                      color: AppColors.textSecondary,
+                    ),
+                  ),
+                )
+              : ListView.separated(
+                  padding: const EdgeInsets.all(AppMetrics.gutter),
+                  itemCount: items.length,
+                  separatorBuilder: (BuildContext context, int index) =>
+                      const SizedBox(height: 12),
+                  itemBuilder: (BuildContext context, int index) =>
+                      _NotificationCard(item: items[index]),
+                ),
         ),
       ),
     );

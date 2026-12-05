@@ -1,6 +1,8 @@
 
 import 'package:flutter/material.dart';
 
+import '../../data/auth_link.dart';
+import '../../data/backend.dart';
 import '../../data/mock_data.dart';
 import '../../theme/app_theme.dart';
 import '../cars/home_screen.dart';
@@ -21,6 +23,7 @@ class _LoginScreenState extends State<LoginScreen> {
   final _passwordController = TextEditingController();
 
   bool _obscurePassword = true;
+  bool _isLoading = false;
 
   void _showMessage(String message) {
     ScaffoldMessenger.of(context).showSnackBar(
@@ -30,11 +33,46 @@ class _LoginScreenState extends State<LoginScreen> {
     );
   }
 
-  void _login() {
+  Future<void> _login() async {
     if (!_formKey.currentState!.validate()) {
       return;
     }
 
+    if (Backend.isConfigured && !Backend.isReady) {
+      _showMessage('تعذر الاتصال بالسحابة، حاول تاني');
+      return;
+    }
+
+    if (Backend.isReady) {
+      setState(() {
+        _isLoading = true;
+      });
+
+      try {
+        final Map<String, dynamic> user = await Backend.login(
+          _emailController.text,
+          _passwordController.text,
+        );
+
+        MockData.currentUser = user;
+        await Backend.refreshAll();
+
+        if (!mounted) return;
+        _openHome(user);
+      } catch (error) {
+        if (!mounted) return;
+        _showMessage(backendErrorMessage(error));
+      } finally {
+        if (mounted) {
+          setState(() {
+            _isLoading = false;
+          });
+        }
+      }
+      return;
+    }
+
+    // وضع الاختبارات: مفيش سحابة، فبنقارن بالبيانات المحلية.
     Map<String, dynamic>? loggedUser;
 
     for (final user in MockData.mockUsers) {
@@ -58,8 +96,11 @@ class _LoginScreenState extends State<LoginScreen> {
     }
 
     MockData.currentUser = loggedUser;
+    _openHome(loggedUser);
+  }
 
-    final Widget target = loggedUser['userType'] == 'mechanic'
+  void _openHome(Map<String, dynamic> user) {
+    final Widget target = user['userType'] == 'mechanic'
         ? const MechanicDashboardScreen()
         : const HomeScreen();
 
@@ -69,9 +110,35 @@ class _LoginScreenState extends State<LoginScreen> {
     );
   }
 
+  Future<void> _resetPassword() async {
+    final String email = _emailController.text.trim();
+
+    if (email.isEmpty) {
+      _showMessage('اكتب الإيميل الأول عشان نبعت رابط إعادة التعيين');
+      return;
+    }
+
+    if (!Backend.isReady) {
+      _showMessage('السحابة غير مهيأة');
+      return;
+    }
+
+    try {
+      await Backend.resetPassword(
+        email,
+        redirectTo: passwordRecoveryRedirect,
+      );
+      if (!mounted) return;
+      _showMessage('بعتنالك رابط إعادة تعيين كلمة المرور على الإيميل');
+    } catch (error) {
+      if (!mounted) return;
+      _showMessage(backendErrorMessage(error));
+    }
+  }
+
   void _unavailableService() {
     _showMessage(
-      'هذه الخدمة غير متاحة في النسخة التجريبية',
+      'هذه الخدمة غير متاحة حاليًا',
     );
   }
 
@@ -258,7 +325,7 @@ class _LoginScreenState extends State<LoginScreen> {
                   Align(
                     alignment: Alignment.centerRight,
                     child: TextButton(
-                      onPressed: _unavailableService,
+                      onPressed: _resetPassword,
                       child: Text(
                         'نسيت الرقم السري؟',
                         style: AppText.fieldLabel.copyWith(
@@ -274,8 +341,16 @@ class _LoginScreenState extends State<LoginScreen> {
                   SizedBox(
                     height: AppMetrics.buttonHeight,
                     child: ElevatedButton(
-                      onPressed: _login,
-                      child: const Text('تسجيل الدخول'),
+                      onPressed: _isLoading ? null : _login,
+                      child: _isLoading
+                          ? const SizedBox(
+                              height: 20,
+                              width: 20,
+                              child: CircularProgressIndicator(
+                                strokeWidth: 2,
+                              ),
+                            )
+                          : const Text('تسجيل الدخول'),
                     ),
                   ),
 

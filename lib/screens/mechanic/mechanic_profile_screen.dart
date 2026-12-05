@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 
+import '../../data/backend.dart';
 import '../../data/mock_data.dart';
 import '../../theme/app_theme.dart';
 
@@ -48,7 +49,7 @@ class _MechanicProfileScreenState extends State<MechanicProfileScreen> {
     return null;
   }
 
-  void _save() {
+  Future<void> _save() async {
     if (!_formKey.currentState!.validate()) {
       return;
     }
@@ -65,6 +66,14 @@ class _MechanicProfileScreenState extends State<MechanicProfileScreen> {
       'specialty': _specialty.text.trim(),
       'address': _address.text.trim(),
     };
+
+    try {
+      await Backend.saveWorkshop(data);
+    } catch (error) {
+      if (!mounted) return;
+      _showMessage(backendErrorMessage(error));
+      return;
+    }
 
     final Map<String, dynamic>? workshop = _currentWorkshop();
     if (workshop == null) {

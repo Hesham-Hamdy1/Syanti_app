@@ -1,9 +1,11 @@
 import 'package:flutter/material.dart';
 
+import '../../data/backend.dart';
 import '../../data/mock_data.dart';
 import '../../data/request_mapping.dart';
 import '../../theme/app_theme.dart';
 import '../auth/login_screen.dart';
+import '../maintenance/notifications_screen.dart';
 import '../requests/mechanic_requests_screen.dart';
 import '../requests/widgets/request_info_line_widget.dart';
 import '../requests/widgets/status_badge_widget.dart';
@@ -58,7 +60,15 @@ class _MechanicDashboardScreenState extends State<MechanicDashboardScreen> {
     }
   }
 
-  void _logout() {
+  Future<void> _logout() async {
+    try {
+      await Backend.logout();
+    } catch (_) {
+      // لو الشبكة وقعت بنسجل خروج محلي، والجلسة البعيدة تنتهي مع الوقت.
+    }
+
+    if (!mounted) return;
+
     MockData.currentUser = null;
     Navigator.pushAndRemoveUntil<void>(
       context,
@@ -100,6 +110,11 @@ class _MechanicDashboardScreenState extends State<MechanicDashboardScreen> {
         appBar: AppBar(
           title: const Text('لوحة الميكانيكي'),
           actions: <Widget>[
+            IconButton(
+              onPressed: () => _open(const NotificationsScreen()),
+              icon: const Icon(Icons.notifications_none),
+              tooltip: 'الإشعارات',
+            ),
             IconButton(
               onPressed: () => _open(const MechanicProfileScreen()),
               icon: const Icon(Icons.person_outline),

@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 
+import 'package:syanti_app/data/backend.dart';
 import 'package:syanti_app/data/mock_data.dart';
 import 'package:syanti_app/screens/auth/login_screen.dart';
 import 'package:syanti_app/screens/cars/car_details_screen.dart';
@@ -15,6 +16,7 @@ import 'package:syanti_app/theme/app_theme.dart';
 
 void main() {
   setUp(() {
+    Backend.localForTests = true;
     MockData.currentUser = null;
     MockData.mockRequests = <Map<String, dynamic>>[
       {

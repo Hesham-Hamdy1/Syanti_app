@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 
+import '../../data/backend.dart';
 import '../../data/mock_data.dart';
 import '../../theme/app_theme.dart';
 import 'my_requests_screen.dart';
@@ -36,7 +37,7 @@ class _CreateRequestScreenState extends State<CreateRequestScreen> {
     super.dispose();
   }
 
-  void _submitRequest() {
+  Future<void> _submitRequest() async {
     if (!_formKey.currentState!.validate()) {
       return;
     }
@@ -50,7 +51,7 @@ class _CreateRequestScreenState extends State<CreateRequestScreen> {
 
     // الحقول دي هي نفس أسماء عقد البيانات المشترك، عشان باقي الشاشات تقرأها
     final Map<String, dynamic> newRequest = <String, dynamic>{
-      'id': DateTime.now().millisecondsSinceEpoch.toString(),
+      'id': DateTime.now().millisecondsSinceEpoch,
       'ownerPhone': MockData.currentUser!['phone'],
       'carId': _selectedCarId,
       'mechanicPhone': widget.mechanic['phone'],
@@ -60,7 +61,19 @@ class _CreateRequestScreenState extends State<CreateRequestScreen> {
       'createdAt': DateTime.now().toString().split(' ')[0],
     };
 
+    try {
+      await Backend.saveRequest(newRequest);
+    } catch (error) {
+      if (!mounted) return;
+      ScaffoldMessenger.of(context).showSnackBar(
+        SnackBar(content: Text(backendErrorMessage(error))),
+      );
+      return;
+    }
+
     MockData.mockRequests.add(newRequest);
+
+    if (!mounted) return;
 
     ScaffoldMessenger.of(context).showSnackBar(
       const SnackBar(content: Text('تم إرسال طلب الصيانة بنجاح!')),

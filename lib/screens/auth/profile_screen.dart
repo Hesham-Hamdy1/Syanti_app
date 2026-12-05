@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 
+import '../../data/backend.dart';
 import '../../data/mock_data.dart';
 import '../../theme/app_theme.dart';
 import '../cars/home_screen.dart';
@@ -11,8 +12,16 @@ import 'login_screen.dart';
 class ProfileScreen extends StatelessWidget {
   const ProfileScreen({super.key});
 
-  void _logout(BuildContext context) {
+  Future<void> _logout(BuildContext context) async {
+    try {
+      await Backend.logout();
+    } catch (_) {
+      // لو الشبكة وقعت بنسجل خروج محلي، والجلسة البعيدة تنتهي مع الوقت.
+    }
+
     MockData.currentUser = null;
+
+    if (!context.mounted) return;
 
     Navigator.pushAndRemoveUntil(
       context,

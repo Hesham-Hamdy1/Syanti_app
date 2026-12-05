@@ -1,0 +1,16 @@
+{
+  "version": "0.2.0",
+  "configurations": [
+    {
+      "name": "Small Phone",
+      "request": "launch",
+      "type": "dart",
+      "emulatorId": "Small_Phone"
+    },
+    {
+      "name": "Current Device",
+      "request": "launch",
+      "type": "dart"
+    }
+  ]
+}
