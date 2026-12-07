@@ -1,0 +1,646 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<title>صيانتي — مستند المشروع</title>
+<style>
+@font-face { font-family: 'HankenGrotesk'; src: url('../../assets/fonts/HankenGrotesk-Regular.ttf'); font-weight: 400; }
+@font-face { font-family: 'HankenGrotesk'; src: url('../../assets/fonts/HankenGrotesk-Bold.ttf'); font-weight: 700; }
+@font-face { font-family: 'HankenGrotesk'; src: url('../../assets/fonts/HankenGrotesk-ExtraBold.ttf'); font-weight: 800; }
+
+@page { size: A4; margin: 15mm 14mm 16mm; }
+* { box-sizing: border-box; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+html, body { margin: 0; padding: 0; }
+body {
+  font-family: 'HankenGrotesk', 'Segoe UI', Tahoma, sans-serif;
+  font-size: 10.5pt; line-height: 1.8; color: #1b2430; text-align: right;
+}
+.ltr, code, .mono { direction: ltr; unicode-bidi: isolate; font-family: Consolas, 'Segoe UI', monospace; }
+a { color: #d9531f; text-decoration: none; }
+h1 { font-size: 19pt; margin: 0 0 6pt; color: #151C23; }
+h2 { font-size: 15.5pt; color: #151C23; margin: 0 0 10pt; padding-right: 9pt; border-right: 4pt solid #FF6633; page-break-before: always; }
+h2.first { page-break-before: avoid; }
+h3 { font-size: 12pt; color: #d9531f; margin: 14pt 0 4pt; page-break-after: avoid; }
+p { margin: 0 0 7pt; }
+ul, ol { margin: 0 0 9pt; padding-right: 16pt; }
+li { margin-bottom: 3pt; }
+table { width: 100%; border-collapse: collapse; margin: 5pt 0 12pt; font-size: 9pt; page-break-inside: auto; }
+th { background: #151C23; color: #fff; font-weight: 700; padding: 5pt 6pt; border: 1px solid #151C23; text-align: right; }
+td { border: 1px solid #cfd6de; padding: 5pt 6pt; vertical-align: top; }
+tr:nth-child(even) td { background: #f5f7f9; }
+tr { page-break-inside: avoid; }
+.small { font-size: 9pt; color: #55606d; }
+.note { background: #fff4ee; border-right: 3pt solid #FF6633; padding: 7pt 10pt; margin: 8pt 0 12pt; font-size: 9.5pt; }
+.ok { background: #f0faf4; border-right: 3pt solid #2e9e63; padding: 7pt 10pt; margin: 8pt 0 12pt; font-size: 9.5pt; }
+.two { display: grid; grid-template-columns: 1fr 1fr; gap: 10pt; }
+.cover { width: 100%; height: 262mm; background: #000; color: #fff; border-radius: 6pt; padding: 22mm 18mm; position: relative; overflow: hidden; }
+.cover .logo { width: 34mm; height: 34mm; border-radius: 50%; }
+.cover h1 { color: #fff; font-size: 34pt; margin: 16mm 0 3mm; }
+.cover .sub { color: #FF8A5B; font-size: 15pt; font-weight: 700; }
+.cover .line { width: 32mm; height: 3pt; background: #FF6633; margin: 7mm 0; }
+.cover .meta { color: #A3ADB7; font-size: 10pt; line-height: 2; }
+.cover .sections { margin-top: 14mm; color: #fff; font-size: 11.5pt; line-height: 2.1; }
+.cover .sections span { color: #FF6633; font-weight: 800; margin-left: 4pt; }
+.cover .footer { position: absolute; bottom: 16mm; right: 18mm; left: 18mm; border-top: 1px solid #303943; padding-top: 4mm; color: #A3ADB7; font-size: 9pt; display: flex; justify-content: space-between; }
+.toc { margin-top: 6pt; }
+.toc div { padding: 4pt 0; border-bottom: 1px dashed #d7dde4; font-size: 11pt; }
+.toc span { color: #FF6633; font-weight: 800; margin-left: 6pt; }
+.kpis { display: grid; grid-template-columns: repeat(4, 1fr); gap: 7pt; margin: 10pt 0 12pt; }
+.kpi { background: #151C23; color: #fff; border-radius: 5pt; padding: 8pt; text-align: center; }
+.kpi b { display: block; font-size: 18pt; color: #FF8A5B; }
+.kpi small { color: #A3ADB7; font-size: 8pt; }
+.swatches { display: grid; grid-template-columns: repeat(3, 1fr); gap: 6pt; margin: 6pt 0 10pt; }
+.sw { border: 1px solid #cfd6de; border-radius: 4pt; overflow: hidden; font-size: 8.5pt; }
+.sw .chip { height: 16mm; }
+.sw .t { padding: 3pt 5pt; }
+.sw .t b { display: block; font-size: 9pt; }
+.status-flow { display: flex; align-items: center; gap: 4pt; flex-wrap: wrap; margin: 6pt 0 10pt; }
+.status-flow span { padding: 4pt 8pt; border-radius: 12pt; font-size: 9pt; font-weight: 700; }
+.arrow { color: #FF6633; font-weight: 800; }
+.gallery { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8pt; }
+.gallery figure { margin: 0; text-align: center; page-break-inside: avoid; }
+.gallery img { width: 100%; border: 1px solid #303943; border-radius: 4pt; }
+.gallery figcaption { font-size: 8pt; color: #55606d; margin-top: 3pt; }
+.erd { display: grid; grid-template-columns: 1fr 1fr; gap: 7pt; margin: 6pt 0 10pt; }
+.entity { border: 1px solid #cfd6de; border-radius: 4pt; overflow: hidden; page-break-inside: avoid; }
+.entity .head { background: #151C23; color: #fff; padding: 4pt 7pt; font-weight: 800; font-size: 9.5pt; }
+.entity ul { margin: 0; padding: 5pt 14pt 5pt 6pt; font-size: 8pt; line-height: 1.55; }
+.entity li { margin: 0; }
+.check { color: #2e9e63; font-weight: 800; }
+.badge { display: inline-block; background: #FF6633; color: #fff; border-radius: 3pt; padding: 0 5pt; font-size: 8pt; font-weight: 700; }
+.keep { page-break-inside: avoid; }
+</style>
+</head>
+<body>
+
+<!-- ================= الغلاف ================= -->
+<section class="cover">
+  <img class="logo" src="../../store/icon-512.png" alt="شعار صيانتي">
+  <h1>صيانتي</h1>
+  <div class="sub">تطبيق صيانة السيارات — يربط صاحب العربية بالميكانيكي</div>
+  <div class="line"></div>
+  <div class="meta">
+    مبادرة DEPI — الدفعة 2026<br>
+    مستند المشروع النهائي<br>
+    ديسمبر 2026
+  </div>
+  <div class="sections">
+    <span>01</span> تخطيط المشروع<br>
+    <span>02</span> تحليل أصحاب المصلحة<br>
+    <span>03</span> تصميم قاعدة البيانات<br>
+    <span>04</span> تصميم الواجهة وتجربة المستخدم
+  </div>
+  <div class="footer" style="display:block">
+    <div>فريق العمل: هشام حمدي — عمر — مصطفى — داليا — حاتم — إيهاب</div>
+    <div class="ltr" style="margin-top:2mm">github.com/Hesham-Hamdy1/Syanti_app</div>
+  </div>
+</section>
+
+<!-- ================= المحتويات ================= -->
+<h2 class="first">المحتويات</h2>
+<div class="toc">
+  <div><span>01</span> نظرة عامة وملخص تنفيذي</div>
+  <div><span>02</span> تخطيط المشروع (Project Planning)</div>
+  <div><span>03</span> تحليل أصحاب المصلحة (Stakeholder Analysis)</div>
+  <div><span>04</span> تصميم قاعدة البيانات (Database Design)</div>
+  <div><span>05</span> تصميم الواجهة وتجربة المستخدم (UI/UX Design)</div>
+  <div><span>06</span> الجودة والاختبار</div>
+  <div><span>07</span> التشغيل والتسليم</div>
+  <div><span>08</span> القيود والخطوات القادمة</div>
+</div>
+
+<h3>ملخص تنفيذي</h3>
+<p>
+«صيانتي» تطبيق موبايل عربي لصيانة السيارات، يربط صاحب العربية بأصحاب الورش في مكان واحد:
+إضافة العربية وصورتها، اختيار ورشة، إنشاء طلب صيانة، ومتابعة حالته من «قيد الانتظار» حتى
+الإكمال وظهور سجل الصيانة. المشروع مبني بـ Flutter، وبقاعدة بيانات سحابية على Supabase،
+مع عزل كامل لبيانات كل حساب على مستوى قاعدة البيانات نفسها لا على مستوى الواجهة فقط.
+</p>
+<div class="kpis">
+  <div class="kpi"><b>21</b><small>شاشة</small></div>
+  <div class="kpi"><b>5</b><small>جداول أساسية</small></div>
+  <div class="kpi"><b>23</b><small>اختبار آلي ناجح</small></div>
+  <div class="kpi"><b>0</b><small>مشاكل في التحليل</small></div>
+</div>
+<p class="small">
+هذا المستند يغطي الأجزاء الأربعة المطلوبة: تخطيط المشروع، تحليل أصحاب المصلحة، تصميم قاعدة
+البيانات، وتصميم الواجهة وتجربة المستخدم. الكود الكامل متاح على مستودع GitHub المذكور في الغلاف.
+</p>
+
+<!-- ================= 02 التخطيط ================= -->
+<h2>01 — نظرة عامة وأهداف المشروع</h2>
+
+<h3>المشكلة</h3>
+<p>
+صاحب العربية اليوم يبحث عن ميكانيكي عبر المعارف أو مجموعات السوشيال ميديا، ويتواصل معه
+بالهاتف، ثم يتابع الطلب شفهيًا. لا يوجد سجل موثّق لما تم إصلاحه، ولا طريقة واضحة لمعرفة
+حالة الطلب أو مقارنة الورش. ومن جهة الميكانيكي، الطلبات تأتي مبعثرة ولا توجد لوحة تجمعها.
+</p>
+
+<h3>الحل</h3>
+<p>
+تطبيق واحد بلغتين من الحسابات: صاحب عربية يضيف عربياته ويطلب خدمة من ورشة، وميكانيكي
+يدير ورشته ويستقبل الطلبات ويغيّر حالتها. كل البيانات محفوظة سحابيًا، فالحساب يفتح على
+عربياته وطلباته من أي جهاز، ومحجوبة عن أي حساب آخر.
+</p>
+
+<h3>الأهداف</h3>
+<ul>
+  <li>تسجيل حساب حقيقي بالإيميل وكلمة المرور في أقل من دقيقة، ودخول فوري بدون تأكيد إيميل.</li>
+  <li>إدارة كاملة لعربيات صاحب العربية مع صورة لكل عربية.</li>
+  <li>طلب صيانة من ورشة محددة ومتابعة حالته: قيد الانتظار، مقبول، قيد الصيانة، مرفوض، مكتمل.</li>
+  <li>سجل صيانة تلقائي لكل عربية بعد إكمال الطلب.</li>
+  <li>عزل صارم لبيانات كل حساب، والتحقق من كل طلب على مستوى قاعدة البيانات.</li>
+  <li>واجهة عربية RTL بهوية بصرية موحدة مستخرجة من تصميم Figma.</li>
+</ul>
+
+<h3>نطاق المشروع</h3>
+<table>
+  <tr><th style="width:50%">داخل النطاق</th><th>خارج النطاق حاليًا</th></tr>
+  <tr>
+    <td>حسابات بريد وكلمة مرور، عربيات وصور، ورش، طلبات ودورة حالتها، سجل صيانة، إشعارات داخلية، استعادة كلمة المرور.</td>
+    <td>تسجيل الدخول الاجتماعي، الدفع الإلكتروني، المحادثات الفورية، الإشعارات الخارجية (Push)، حذف الحساب، لوحة إدارة.</td>
+  </tr>
+</table>
+
+<h3>المستخدمون</h3>
+<table>
+  <tr><th>النوع</th><th>الهدف الأساسي</th><th>ما يراه</th></tr>
+  <tr><td>صاحب عربية</td><td>صيانة عربيته بسهولة ومتابعة الطلب</td><td>عربياته، الورش المتاحة، طلباته، سجل الصيانة، الإشعارات</td></tr>
+  <tr><td>ميكانيكي</td><td>استقبال الطلبات وإدارتها</td><td>بيانات ورشته، الطلبات المسندة له فقط، إحصائياتها</td></tr>
+</table>
+
+<!-- ================= 02 التخطيط ================= -->
+<h2>02 — تخطيط المشروع (Project Planning)</h2>
+
+<h3>منهجية العمل</h3>
+<p>
+بدأ الفريق بخطة MVP واضحة تقسم الشاشات على ستة أعضاء، وتستخدم بيانات تجريبية في الذاكرة
+لإنجاز الواجهات أولًا. بعد اكتمال الشاشات، جرى الربط بخدمة Supabase حقيقية، ثم تصلّب الجانب
+الأمني (عزل البيانات، حدود التسجيل، استعادة كلمة المرور)، وانتهى العمل باختبارات آلية ونسخة
+إصدار. أي ميزة غير لازمة للـ MVP أجّلها الفريق صراحةً بدل إضافتها أثناء التنفيذ.
+</p>
+
+<h3>مراحل التنفيذ</h3>
+<table>
+  <tr><th>المرحلة</th><th>المخرجات</th><th>الحالة</th></tr>
+  <tr><td>1. التخطيط وتحليل المتطلبات</td><td>MVP.md، توزيع الأدوار، أسماء الحقول المشتركة</td><td class="check">مكتملة</td></tr>
+  <tr><td>2. تصميم الواجهات</td><td>تصميم Figma بإطار 430×932، نظام ألوان وخطوط ومقاسات</td><td class="check">مكتملة</td></tr>
+  <tr><td>3. بناء الشاشات</td><td>21 شاشة عربية RTL ببيانات تجريبية</td><td class="check">مكتملة</td></tr>
+  <tr><td>4. الربط بالخدمات السحابية</td><td>تسجيل ودخول، قاعدة بيانات، تخزين صور، استعادة كلمة المرور</td><td class="check">مكتملة</td></tr>
+  <tr><td>5. الأمان والعزل</td><td>سياسات RLS، تريجرات الملكية، حد محاولات التسجيل</td><td class="check">مكتملة</td></tr>
+  <tr><td>6. الاختبار والتحسين</td><td>23 اختبارًا آليًا، تحليل كود نظيف، تجربة يدوية كاملة</td><td class="check">مكتملة</td></tr>
+  <tr><td>7. الإصدار</td><td>نسخة APK للتوزيع التجريبي</td><td class="check">مكتملة</td></tr>
+</table>
+
+<h3>توزيع الأدوار</h3>
+<table>
+  <tr><th>العضو</th><th>المسؤولية</th></tr>
+  <tr><td>هشام حمدي</td><td>التنسيق العام، الثيم والهوية، شاشات الصيانة والإشعارات، الربط النهائي، الأمان والاختبارات</td></tr>
+  <tr><td>عمر</td><td>تسجيل الحساب والدخول، الملف الشخصي، البيانات المشتركة</td></tr>
+  <tr><td>مصطفى</td><td>شاشات العربيات: الرئيسية، عربياتي، الإضافة والتعديل، التفاصيل</td></tr>
+  <tr><td>داليا</td><td>الميكانيكي: بيانات الورشة، لوحة التحكم، معاينة الطلبات</td></tr>
+  <tr><td>حاتم</td><td>إنشاء طلب الصيانة: قائمة الورش، تفاصيل الورشة، إنشاء الطلب</td></tr>
+  <tr><td>إيهاب</td><td>متابعة الطلبات وتغيير الحالة وسجل الصيانة</td></tr>
+</table>
+
+<h3>الميزات المنفذة</h3>
+<table>
+  <tr><th>الميزة</th><th>التفاصيل</th><th>الحالة</th></tr>
+  <tr><td>حساب حقيقي</td><td>تسجيل بإيميل وكلمة مرور، دخول فوري، جلسة محفوظة</td><td class="check">منفذة</td></tr>
+  <tr><td>استعادة كلمة المرور</td><td>رابط عميق syanti://reset، ثم شاشة كلمة مرور جديدة</td><td class="check">منفذة</td></tr>
+  <tr><td>العربيات</td><td>إضافة، تعديل، حذف، تفاصيل، صورة عربية مضغوطة ومحفوظة في الحساب</td><td class="check">منفذة</td></tr>
+  <tr><td>الورش</td><td>بيانات ورشة الميكانيكي تظهر لأصحاب العربيات</td><td class="check">منفذة</td></tr>
+  <tr><td>طلب صيانة</td><td>اختيار عربية ونوع خدمة وملاحظات، ثم متابعة الحالة</td><td class="check">منفذة</td></tr>
+  <tr><td>دورة حياة الطلب</td><td>قيد الانتظار ← مقبول ← قيد الصيانة ← مكتمل، مع الرفض</td><td class="check">منفذة</td></tr>
+  <tr><td>سجل الصيانة</td><td>سجل تلقائي واحد لكل طلب مكتمل داخل تفاصيل العربية</td><td class="check">منفذة</td></tr>
+  <tr><td>الإشعارات</td><td>شاشة داخلية مشتقة من حالة الطلبات، بدون Push</td><td class="check">منفذة</td></tr>
+</table>
+
+<h3>إدارة المخاطر</h3>
+<table>
+  <tr><th>الخطر</th><th>الأثر</th><th>الإجراء</th></tr>
+  <tr><td>ظهور بيانات حساب لحساب آخر</td><td>حرج</td><td>عزل على مستوى الصفوف RLS، وملكية تُضبط من الجلسة داخل تريجر، لا من العميل</td></tr>
+  <tr><td>صور كبيرة تبطئ التطبيق</td><td>متوسط</td><td>ضغط الصورة إلى 900 بكسل وجودة 45، ورفض ما يتجاوز 300 كيلوبايت</td></tr>
+  <tr><td>حد إيميلات Supabase البنّاء</td><td>متوسط</td><td>مؤجل: SMTP مخصص في الإنتاج، مع رسالة فشل واضحة للمستخدم</td></tr>
+  <tr><td>تعارض تعديلات الفريق</td><td>متوسط</td><td>تقسيم الملفات حسب الشاشة، ومراجعة الملفات المشتركة قبل الدمج</td></tr>
+  <tr><td>فقدان بيانات محلية</td><td>منخفض</td><td>كل البيانات على السحابة، والجلسة تُستعاد عند فتح التطبيق</td></tr>
+</table>
+
+<h3>خطة الاختبار</h3>
+<ul>
+  <li>اختبارات وحدات وواجهات آلية: 23 اختبارًا تغطي تحويلات البيانات، تسجيل الدخول، التنقل، الإشعارات، وحالات الشاشات.</li>
+  <li>تحليل ثابت للكود عبر flutter analyze بدون أي ملاحظة.</li>
+  <li>سيناريو يدوي كامل على جهاز: تسجيل، دخول، إضافة عربية بصورة، طلب صيانة، ميكانيكي يقبل ويكمل، ثم ظهور السجل.</li>
+  <li>اختبار العزل بحسابين منفصلين للتأكد أن كل حساب لا يرى بيانات الآخر.</li>
+</ul>
+
+<!-- ================= 03 أصحاب المصلحة ================= -->
+<h2>03 — تحليل أصحاب المصلحة (Stakeholder Analysis)</h2>
+
+<h3>جدول أصحاب المصلحة</h3>
+<table>
+  <tr><th>الطرف</th><th>الدور</th><th>الاهتمام</th><th>التأثير</th><th>التعامل</th></tr>
+  <tr><td>صاحب العربية</td><td>مستخدم أساسي</td><td>عالي</td><td>منخفض</td><td>واجهة بسيطة، رسائل واضحة، بياناته محفوظة</td></tr>
+  <tr><td>الميكانيكي</td><td>مستخدم أساسي ومزوّد خدمة</td><td>عالي</td><td>عالي</td><td>لوحة طلبات واضحة وتحديث حالة سريع</td></tr>
+  <tr><td>فريق التطوير</td><td>منفذ ومشغّل</td><td>عالي</td><td>عالي</td><td>تقسيم أدوار، مراجعة، اختبارات، GitHub</td></tr>
+  <tr><td>مشرف DEPI والمقيّم</td><td>جهة متابعة وتقييم</td><td>متوسط</td><td>عالي</td><td>مستند، عرض تقديمي، رابط مستودع، نسخة تجريبية</td></tr>
+  <tr><td>Supabase</td><td>منصة الاستضافة</td><td>منخفض</td><td>عالي</td><td>قواعد حدود الخدمة والاعتماد على RLS</td></tr>
+  <tr><td>GitHub</td><td>استضافة الكود</td><td>منخفض</td><td>منخفض</td><td>مستودع عام ونسخ احتياطي للكود</td></tr>
+</table>
+
+<h3>مصفوفة الاهتمام والتأثير</h3>
+<table>
+  <tr><th></th><th>تأثير عالي</th><th>تأثير منخفض</th></tr>
+  <tr><th>اهتمام عالي</th><td>الميكانيكي، فريق التطوير</td><td>صاحب العربية</td></tr>
+  <tr><th>اهتمام منخفض</th><td>مشرف DEPI، Supabase</td><td>GitHub</td></tr>
+</table>
+
+<h3>احتياجات كل طرف</h3>
+<table>
+  <tr><th>الطرف</th><th>ما يحتاجه</th><th>كيف يخدمه التطبيق</th></tr>
+  <tr><td>صاحب العربية</td><td>يعرف مين يصلّح عربيته، ويتابع الطلب، ويحتفظ بتاريخ الصيانة</td><td>قائمة ورش، طلب في خطوات قليلة، حالة واضحة، سجل دائم لكل عربية</td></tr>
+  <tr><td>الميكانيكي</td><td>طلبات منظمة وبيانات ورشة ظاهرة</td><td>لوحة إحصائيات، قائمة طلبات، أزرار قبول ورفض وإكمال</td></tr>
+  <tr><td>المقيّم</td><td>دليل على التخطيط والتنفيذ والاختبار</td><td>هذا المستند، العرض التقديمي، المستودع، فيديو تجربة</td></tr>
+  <tr><td>الفريق</td><td>كود منظم وقابل للصيانة</td><td>هيكل مجلدات واضح، ثيم موحد، اختبارات آلية</td></tr>
+</table>
+
+<h3>قصص المستخدم</h3>
+<table>
+  <tr><th>رقم</th><th>القصة</th><th>معيار القبول</th></tr>
+  <tr><td>US-01</td><td>كصاحب عربية، أريد إنشاء حساب والدخول فورًا حتى أبدأ بدون انتظار.</td><td>التسجيل ينشئ الحساب ويسجل الدخول مباشرة، والبيانات تبقى بعد إغلاق التطبيق.</td></tr>
+  <tr><td>US-02</td><td>كصاحب عربية، أريد إضافة عربيتي بصورة لأميّزها بسرعة.</td><td>الصورة تختار من المعرض، تظهر قبل الحفظ، وتظل ظاهرة بعد إعادة فتح التطبيق.</td></tr>
+  <tr><td>US-03</td><td>كصاحب عربية، أريد طلب صيانة من ورشة محددة ومتابعة الحالة.</td><td>الطلب يظهر بحالة «قيد الانتظار»، ويتحدث عند تغيير الميكانيكي للحالة.</td></tr>
+  <tr><td>US-04</td><td>كصاحب عربية، أريد سجلًا بما تم إصلاحه في عربيتي.</td><td>بعد إكمال الطلب يظهر سجل واحد مرتبط بالعربية والطلب دون تكرار.</td></tr>
+  <tr><td>US-05</td><td>كميكانيكي، أريد بيانات ورشتي ظاهرة لأصحاب العربيات.</td><td>حفظ بيانات الورشة يجعلها تظهر في قائمة الورش المتاحة.</td></tr>
+  <tr><td>US-06</td><td>كميكانيكي، أريد قبول أو رفض الطلب ثم تعليمه كمكتمل.</td><td>كل إجراء يغيّر حالة الطلب نفسه ويظهر للطرفين.</td></tr>
+  <tr><td>US-07</td><td>كمستخدم، أريد أن تكون بياناتي خاصة بي وحدي.</td><td>أي حساب آخر لا يستطيع قراءة أو تعديل بياناتي حتى لو حاول استدعاء الواجهة البرمجية مباشرة.</td></tr>
+</table>
+
+<h3>الشخصيات</h3>
+<p>
+<b>صاحب عربية مشغول:</b> يحتاج حلًا سريعًا، لا يقرأ شروحات طويلة، ويقرر من الشاشة الأولى.
+لذلك الرئيسية تعرض عربياته وزرّي «عربياتي» و«طلب صيانة» مباشرة.
+</p>
+<p>
+<b>ميكانيكي صاحب ورشة صغيرة:</b> يستخدم الموبايل أثناء العمل، ويحتاج أزرارًا كبيرة وحالة واضحة
+لكل طلب. لذلك لوحة التحكم تعرض الأعداد وآخر الطلبات، وتفاصيل الطلب تحمل أزرار الإجراء.
+</p>
+
+<!-- ================= 04 قاعدة البيانات ================= -->
+<h2>04 — تصميم قاعدة البيانات (Database Design)</h2>
+
+<h3>نظرة عامة</h3>
+<p>
+قاعدة البيانات PostgreSQL مستضافة على Supabase. حساب الدخول نفسه محفوظ في مخطط
+<span class="ltr">auth.users</span> الذي تديره المنصة، وبيانات التطبيق في مخطط
+<span class="ltr">public</span>. الجداول الخمسة الأساسية مرتبطة بالحساب عبر
+<span class="ltr">owner_id</span>، والمفتاح الأساسي للعربيات والطلبات رقم كبير مشتق من وقت
+الإنشاء لمنع التكرار بين الأجهزة. جدول سادس صغير يخص حد محاولات التسجيل.
+</p>
+
+<h3>مخطط الكيانات</h3>
+<div class="erd">
+  <div class="entity">
+    <div class="head">profiles — الحسابات</div>
+    <ul>
+      <li><b>id</b> uuid — مفتاح أساسي، مرتبط بـ auth.users</li>
+      <li>name, email</li>
+      <li>phone — فريد</li>
+      <li>user_type — carOwner / mechanic</li>
+    </ul>
+  </div>
+  <div class="entity">
+    <div class="head">cars — العربيات</div>
+    <ul>
+      <li><b>id</b> bigint — مفتاح أساسي</li>
+      <li>owner_id — الحساب المالك</li>
+      <li>owner_phone, brand, year, plate, km</li>
+      <li>image_data — صورة base64 اختيارية</li>
+    </ul>
+  </div>
+  <div class="entity">
+    <div class="head">workshops — الورش</div>
+    <ul>
+      <li><b>phone</b> text — مفتاح أساسي</li>
+      <li>owner_id — حساب الميكانيكي</li>
+      <li>workshop_name, specialty, address</li>
+    </ul>
+  </div>
+  <div class="entity">
+    <div class="head">requests — طلبات الصيانة</div>
+    <ul>
+      <li><b>id</b> bigint — مفتاح أساسي</li>
+      <li>owner_id, mechanic_id</li>
+      <li>owner_phone, car_id, mechanic_phone</li>
+      <li>service_type, notes, status, created_at</li>
+    </ul>
+  </div>
+  <div class="entity">
+    <div class="head">maintenance_records — السجل</div>
+    <ul>
+      <li><b>id</b> bigint — مفتاح أساسي</li>
+      <li>car_id, request_id — فريد</li>
+      <li>title, date</li>
+    </ul>
+  </div>
+  <div class="entity">
+    <div class="head">signup_attempts — حد التسجيل</div>
+    <ul>
+      <li><b>id</b> identity — مفتاح أساسي</li>
+      <li>ip, created_at</li>
+      <li>لا يصل إليه أي مستخدم، للخدمة فقط</li>
+    </ul>
+  </div>
+</div>
+
+<h3>العلاقات</h3>
+<table>
+  <tr><th>العلاقة</th><th>النوع</th><th>الوصف</th></tr>
+  <tr><td>auth.users ← profiles</td><td>واحد لواحد</td><td>كل حساب دخول له صف بروفايل واحد، ويُحذف معه تلقائيًا</td></tr>
+  <tr><td>profiles ← cars</td><td>واحد لمتعدد</td><td>صاحب العربية يملك عدة عربيات</td></tr>
+  <tr><td>profiles ← workshops</td><td>واحد لواحد</td><td>لكل ميكانيكي ورشة واحدة في النسخة الحالية</td></tr>
+  <tr><td>profiles ← requests</td><td>واحد لمتعدد</td><td>الطلب له مالك (owner_id) وميكانيكي مسند (mechanic_id)</td></tr>
+  <tr><td>cars ← requests</td><td>واحد لمتعدد</td><td>العربية لها عدة طلبات بمرور الوقت</td></tr>
+  <tr><td>requests ← maintenance_records</td><td>واحد لواحد</td><td>سجل واحد فقط لكل طلب مكتمل (request_id فريد)</td></tr>
+</table>
+
+<h3>حقول الجداول</h3>
+<table>
+  <tr><th>الجدول</th><th>الحقل</th><th>النوع</th><th>القيد / الملاحظة</th></tr>
+  <tr><td rowspan="8">cars</td><td>id</td><td>bigint</td><td>مفتاح أساسي</td></tr>
+  <tr><td>owner_id</td><td>uuid</td><td>مرتبط بالحساب، يُحذف معه</td></tr>
+  <tr><td>owner_phone</td><td>text</td><td>يُضبط من البروفايل تلقائيًا</td></tr>
+  <tr><td>brand</td><td>text</td><td>إلزامي</td></tr>
+  <tr><td>year</td><td>integer</td><td>إلزامي</td></tr>
+  <tr><td>plate</td><td>text</td><td>إلزامي</td></tr>
+  <tr><td>km</td><td>integer</td><td>إلزامي</td></tr>
+  <tr><td>image_data</td><td>text</td><td>اختياري، صورة مضغوطة base64</td></tr>
+  <tr><td rowspan="8">requests</td><td>id</td><td>bigint</td><td>مفتاح أساسي</td></tr>
+  <tr><td>owner_id</td><td>uuid</td><td>صاحب الطلب، يُضبط من الجلسة</td></tr>
+  <tr><td>mechanic_id</td><td>uuid</td><td>يُستنتج من رقم الميكانيكي</td></tr>
+  <tr><td>car_id</td><td>bigint</td><td>العربية المطلوبة</td></tr>
+  <tr><td>mechanic_phone</td><td>text</td><td>رقم الورشة المختارة</td></tr>
+  <tr><td>service_type</td><td>text</td><td>إلزامي</td></tr>
+  <tr><td>notes</td><td>text</td><td>اختياري</td></tr>
+  <tr><td>status</td><td>text</td><td>واحد من خمس حالات فقط</td></tr>
+  <tr><td rowspan="3">workshops</td><td>phone</td><td>text</td><td>مفتاح أساسي</td></tr>
+  <tr><td>workshop_name</td><td>text</td><td>إلزامي</td></tr>
+  <tr><td>specialty / address</td><td>text</td><td>إلزامي</td></tr>
+  <tr><td rowspan="4">maintenance_records</td><td>id</td><td>bigint</td><td>مفتاح أساسي</td></tr>
+  <tr><td>car_id</td><td>bigint</td><td>العربية</td></tr>
+  <tr><td>request_id</td><td>bigint</td><td>فريد، يمنع تكرار السجل</td></tr>
+  <tr><td>title / date</td><td>text / date</td><td>وصف الخدمة وتاريخها</td></tr>
+</table>
+
+<h3>دورة حياة الطلب</h3>
+<div class="status-flow">
+  <span style="background:#8a6d00;color:#fff">قيد الانتظار</span><b class="arrow">←</b>
+  <span style="background:#1f6f46;color:#fff">مقبول</span><b class="arrow">←</b>
+  <span style="background:#1e4f8a;color:#fff">قيد الصيانة</span><b class="arrow">←</b>
+  <span style="background:#2e9e63;color:#fff">مكتمل</span>
+  <span style="color:#a33;margin-right:10pt">أو مرفوض في أي وقت قبل الإكمال</span>
+</div>
+<p class="small">
+القيم المسموحة محمية بقيد <span class="ltr">check</span> في قاعدة البيانات، فلا يمكن حفظ حالة
+خارج هذه القائمة حتى لو أرسلها العميل.
+
+</p>
+
+<h3>الأمان وعزل البيانات</h3>
+<p>
+حدود الأمان ليست في تطبيق Flutter، بل في قاعدة البيانات. كل جدول عليه
+<span class="ltr">Row Level Security</span>، والسياسة تتحقق من هوية المستخدم من التوكن نفسه.
+المفتاح المنشور داخل التطبيق ليس سرًا، ولا يمنح أي وصول يتجاوز السياسات.
+</p>
+<table>
+  <tr><th>الجدول</th><th>القراءة</th><th>الإضافة</th><th>التعديل</th><th>الحذف</th></tr>
+  <tr><td>profiles</td><td>صاحب الحساب أو طرف في طلب مشترك</td><td>لنفسه فقط</td><td>لنفسه فقط</td><td>—</td></tr>
+  <tr><td>cars</td><td>المالك أو ميكانيكي مسند له طلب على العربية</td><td>المالك</td><td>المالك</td><td>المالك</td></tr>
+  <tr><td>workshops</td><td>أي مستخدم مسجل</td><td>صاحب الورشة</td><td>صاحب الورشة</td><td>صاحب الورشة</td></tr>
+  <tr><td>requests</td><td>المالك أو الميكانيكي المسند</td><td>المالك</td><td>الطرفان</td><td>المالك</td></tr>
+  <tr><td>maintenance_records</td><td>مالك العربية أو الميكانيكي المسند</td><td>الميكانيكي المسند</td><td>الميكانيكي المسند</td><td>—</td></tr>
+  <tr><td>signup_attempts</td><td>ممنوع تمامًا</td><td>الخدمة فقط</td><td>—</td><td>—</td></tr>
+</table>
+
+<h3>تريجرات الملكية</h3>
+<p>
+لا يرسل التطبيق <span class="ltr">owner_id</span> أصلًا. التريجر يستخرج الهوية من
+<span class="ltr">auth.uid()</span> ويكتبها في الصف، ويحفظ رقم الهاتف من البروفايل. عند التعديل
+تُحفظ حقول الملكية والتاريخ كما هي، فلا يستطيع العميل نقل عربية أو طلب لحساب آخر.
+</p>
+
+<h3>الفهارس</h3>
+<p class="small">فهارس على أرقام الهواتف والمعرّفات المستخدمة في الفلترة:</p>
+<ul class="small">
+  <li><span class="ltr">cars(owner_phone, owner_id)</span></li>
+  <li><span class="ltr">requests(owner_phone, mechanic_phone, owner_id, mechanic_id)</span></li>
+  <li><span class="ltr">maintenance_records(car_id)</span></li>
+  <li><span class="ltr">workshops(owner_id)</span></li>
+  <li><span class="ltr">signup_attempts(ip, created_at)</span></li>
+</ul>
+
+<h3>التسجيل وحد المحاولات</h3>
+<p>
+دالة سحابية <span class="ltr">signup</span> تنشئ الحساب بكلمة مرور مشفرة وتؤكد الإيميل فورًا،
+ثم ينشئ التطبيق الجلسة بكلمة المرور نفسها. الدالة تتحقق من صيغة الإيميل والهاتف المصري وكلمة
+المرور، وتمنع تكرار الهاتف أو الإيميل، وتحدّ المحاولات إلى 10 في الساعة لكل عنوان و100
+للتطبيق كله. مفتاح الخدمة الكامل لا يوجد إلا في بيئة الدالة، لا في التطبيق.
+</p>
+
+<h3>تخزين صور العربيات</h3>
+<p>
+الصورة تُختار من المعرض، تُصغّر إلى حد أقصى 900 بكسل بجودة 45، وتُحوّل إلى
+<span class="ltr">base64</span> داخل الحقل <span class="ltr">image_data</span>. الحجم المقبول
+حتى 300 كيلوبايت. الاختيار مقصود للنسخة الحالية: عدد الصور صغير، ولا نحتاج خدمة تخزين منفصلة.
+عند زيادة عدد الصور لاحقًا يُنقل التخزين إلى Supabase Storage.
+</p>
+
+<!-- ================= 05 الواجهة ================= -->
+<h2>05 — تصميم الواجهة وتجربة المستخدم (UI/UX Design)</h2>
+
+<h3>الهوية البصرية</h3>
+<p>
+الواجهة داكنة بالكامل، لأن الاستخدام غالبًا في ورش أو أماكن إضاءتها متوسطة، والبرتقالي هو لون
+الإجراء الأساسي. التصميم مستخرج من ملف Figma بإطار 430×932، وكل الألوان والخطوط والمقاسات
+موجودة في ملف ثيم واحد، فلا تكتب الشاشات أرقامًا أو ألوانًا من عندها.
+</p>
+
+<h3>نظام الألوان</h3>
+<div class="swatches">
+  <div class="sw"><div class="chip" style="background:#000000"></div><div class="t"><b>خلفية الشاشة</b>#000000</div></div>
+  <div class="sw"><div class="chip" style="background:#151C23"></div><div class="t"><b>الكروت</b>#151C23</div></div>
+  <div class="sw"><div class="chip" style="background:#080D12"></div><div class="t"><b>كروت غامقة</b>#080D12</div></div>
+  <div class="sw"><div class="chip" style="background:#FF6633"></div><div class="t"><b>الإجراء الأساسي</b>#FF6633</div></div>
+  <div class="sw"><div class="chip" style="background:#A3ADB7"></div><div class="t"><b>نص ثانوي</b>#A3ADB7</div></div>
+  <div class="sw"><div class="chip" style="background:#55C98A"></div><div class="t"><b>حالة ناجحة</b>#55C98A</div></div>
+</div>
+<p class="small">
+ألوان الحالة: الأصفر للانتظار، الأخضر للمكتمل، والأحمر للرفض. نفس اللون يعني نفس المعنى في كل
+شاشة، والشارة النصية تصاحب اللون دائمًا حتى لا يعتمد الفهم على اللون وحده.
+</p>
+
+<h3>الخطوط والمقاسات</h3>
+<table>
+  <tr><th>العنصر</th><th>الحجم</th><th>الوزن</th></tr>
+  <tr><td>عنوان الشاشة</td><td>20</td><td>ExtraBold</td></tr>
+  <tr><td>نص الزر الكبير</td><td>20</td><td>Bold</td></tr>
+  <tr><td>عنوان قسم</td><td>16</td><td>ExtraBold</td></tr>
+  <tr><td>عنوان كارت</td><td>14</td><td>ExtraBold</td></tr>
+  <tr><td>نص عادي</td><td>12</td><td>Bold</td></tr>
+  <tr><td>تسمية حقل</td><td>10</td><td>Bold</td></tr>
+</table>
+<p class="small">
+الخط HankenGrotesk بأربعة أوزان، وارتفاع السطر ثابت 1.303. المسافة الجانبية 17، استدارة
+العناصر 15، ارتفاع الزر الأساسي 49، وارتفاع الحقل 37. التطبيق يقيس على عرض تصميم 430 ويتكيف
+مع عرض الشاشة الفعلي.
+</p>
+
+<h3>خريطة الشاشات</h3>
+<table>
+  <tr><th>المجموعة</th><th>الشاشات</th><th>الغرض</th></tr>
+  <tr><td>الدخول</td><td>الترحيب، تسجيل الدخول، إنشاء حساب، استعادة كلمة المرور، حسابي</td><td>حساب حقيقي وجلسة محفوظة</td></tr>
+  <tr><td>العربيات</td><td>الرئيسية، عربياتي، إضافة/تعديل عربية، تفاصيل العربية</td><td>إدارة العربيات والصور</td></tr>
+  <tr><td>الورش</td><td>قائمة الورش، تفاصيل الورشة</td><td>اختيار مزوّد الخدمة</td></tr>
+  <tr><td>الطلبات</td><td>إنشاء طلب، طلباتي، طلبات الميكانيكي، تفاصيل الطلب، الطلبات المكتملة</td><td>دورة حياة الطلب كاملة</td></tr>
+  <tr><td>الميكانيكي</td><td>لوحة التحكم، بيانات الورشة، معاينة الطلبات</td><td>إدارة الورشة والطلبات</td></tr>
+  <tr><td>الصيانة</td><td>سجل الصيانة، الإشعارات</td><td>تاريخ العربية والتنبيهات الداخلية</td></tr>
+</table>
+
+<h3>أهم مسارات المستخدم</h3>
+<ol>
+  <li><b>حساب جديد:</b> ترحيب ← إنشاء حساب ← إدخال الاسم والإيميل والهاتف وكلمة المرور ونوع الحساب ← دخول فوري ← الصفحة المناسبة للنوع.</li>
+  <li><b>إضافة عربية:</b> عربياتي ← إضافة عربية ← اختيار صورة من المعرض ← استكمال البيانات ← حفظ ← تظهر العربية بصورتها.</li>
+  <li><b>طلب صيانة:</b> طلب صيانة ← اختيار ورشة ← اطلب خدمة ← اختيار العربية ونوع الخدمة ← إنشاء ← تظهر في طلباتي بحالة الانتظار.</li>
+  <li><b>إكمال الطلب:</b> الميكانيكي يفتح الطلب ← قبول ← قيد الصيانة ← إكمال ← يظهر سجل صيانة واحد داخل العربية، وتتحدث حالة الطلب عند المالك.</li>
+  <li><b>استعادة كلمة المرور:</b> نسيت الرقم السري ← إرسال رابط ← فتح الرابط العميق syanti://reset ← كلمة مرور جديدة ← دخول.</li>
+</ol>
+
+<h3>لقطات من التطبيق</h3>
+<div class="gallery">
+  <figure><img src="screens/02_home.png" alt="الرئيسية"><figcaption>الرئيسية — عربياتي وطلب صيانة</figcaption></figure>
+  <figure><img src="screens/03_my_cars.png" alt="عربياتي"><figcaption>عربياتي — صورة العربية محفوظة</figcaption></figure>
+  <figure><img src="screens/04_car_details.png" alt="تفاصيل العربية"><figcaption>تفاصيل العربية وسجل الصيانة</figcaption></figure>
+  <figure><img src="screens/05_add_car.png" alt="إضافة عربية"><figcaption>إضافة عربية مع اختيار صورة</figcaption></figure>
+  <figure><img src="screens/08_create_request.png" alt="إنشاء طلب"><figcaption>إنشاء طلب صيانة</figcaption></figure>
+  <figure><img src="screens/09_my_requests.png" alt="طلباتي"><figcaption>طلباتي وحالاتها</figcaption></figure>
+  <figure><img src="screens/13_after_login.png" alt="لوحة الميكانيكي"><figcaption>لوحة الميكانيكي والأعداد</figcaption></figure>
+  <figure><img src="screens/14_mechanic_requests.png" alt="طلبات الميكانيكي"><figcaption>طلبات الميكانيكي</figcaption></figure>
+  <figure><img src="screens/10_notifications.png" alt="الإشعارات"><figcaption>الإشعارات الداخلية</figcaption></figure>
+</div>
+
+<h3>حالات الواجهة</h3>
+<table class="keep">
+  <tr><th>الحالة</th><th>التعامل</th><th>مثال</th></tr>
+  <tr><td>تحميل</td><td>مؤشر انتظار أثناء جلب البيانات</td><td>عند فتح الرئيسية أو حفظ عربية</td></tr>
+  <tr><td>فارغ</td><td>رسالة قصيرة وزر للإجراء التالي</td><td>«مفيش عربيات لسه» وزر إضافة عربية</td></tr>
+  <tr><td>خطأ</td><td>رسالة عربية مفهومة وإعادة المحاولة</td><td>تعذر فتح الصور، أو خطأ في الشبكة</td></tr>
+  <tr><td>نجاح</td><td>رسالة تأكيد ثم رجوع للشاشة السابقة</td><td>«تم حفظ العربية»</td></tr>
+</table>
+
+<h3>الوصول والاتساق</h3>
+<ul>
+  <li>كل الشاشات بالعربية واتجاه RTL، والكلمات الإنجليزية تبقى معزولة داخل النص.</li>
+  <li>الأزرار الأساسية بعرض الشاشة وارتفاع مريح، والضغط على أي بطاقة يفتح التفاصيل.</li>
+  <li>الألوان ليست الوسيلة الوحيدة: كل حالة لها شارة نصية.</li>
+  <li>رسائل الخطأ لا تكشف تفاصيل تقنية، وتشرح ما يمكن فعله.</li>
+  <li>الأرقام والتواريخ تظهر بصيغة واضحة، والتاريخ يُخزّن كتاريخ فقط.</li>
+</ul>
+
+<h3>ملاحظات تصميمية</h3>
+<p class="note">
+حقل الإدخال بارتفاع 37 حسب تصميم Figma، وهو أقل من الحد الموصى به للمس (48). لم نغيّره في هذه
+النسخة حفاظًا على مطابقة التصميم، ويُقترح رفعه إلى 48 في تحديث الوصول. كما أن صورة العربية
+تُخزّن داخل صف قاعدة البيانات، وهو مناسب للعدد الحالي فقط.
+</p>
+
+<!-- ================= 06 الجودة ================= -->
+<h2>06 — الجودة والاختبار</h2>
+
+<h3>الاختبارات الآلية</h3>
+<p>
+المشروع يحتوي 23 اختبارًا آليًا ناجحًا في مجلد <span class="ltr">test/</span>، تغطي:
+</p>
+<ul>
+  <li>تحويل صفوف قاعدة البيانات إلى نموذج التطبيق والعكس لجميع الجداول.</li>
+  <li>رسائل الخطأ العربية في حالات فشل الشبكة والخادم.</li>
+  <li>تسجيل الدخول وفتح الصفحة الصحيحة لكل نوع حساب.</li>
+  <li>شاشات الطلبات والإشعارات وحالات القوائم الفارغة.</li>
+  <li>سجل الصيانة وعدم ظهور سجل مكرر لنفس الطلب.</li>
+</ul>
+<p>
+التحليل الثابت <span class="ltr">flutter analyze</span> ينتهي بلا أي ملاحظة، والاختبارات تُشغّل
+عبر <span class="ltr">flutter test</span> في كل تغيير.
+</p>
+
+<h3>التحقق الأمني</h3>
+<ul>
+  <li>تشغيل الاستعلامات بحسابين مختلفين للتأكد أن كل حساب لا يرى صفوف الآخر.</li>
+  <li>محاولة إرسال <span class="ltr">owner_id</span> مختلف من العميل: التريجر يتجاهله ويكتب هوية الجلسة.</li>
+  <li>التحقق من أن جدول محاولات التسجيل غير مقروء لأي مستخدم مسجل.</li>
+  <li>التحقق من قيود الحالة والصيغة على مستوى قاعدة البيانات، لا الواجهة فقط.</li>
+</ul>
+
+<h3>البناء والإصدار</h3>
+<table>
+  <tr><th>البند</th><th>القيمة</th></tr>
+  <tr><td>Flutter SDK</td><td>3.x — Dart ^3.11.4</td></tr>
+  <tr><td>الحزم الأساسية</td><td>supabase_flutter 2.18.3، app_links 7.0.0، image_picker 1.2.4</td></tr>
+  <tr><td>المنصة</td><td>Android (نسخة إصدار APK)</td></tr>
+  <tr><td>حجم النسخة</td><td>حوالي 50 ميجابايت</td></tr>
+</table>
+
+<!-- ================= 07 التشغيل ================= -->
+<h2>07 — التشغيل والتسليم</h2>
+
+<h3>المتطلبات</h3>
+<ul>
+  <li>Flutter 3.x وAndroid SDK.</li>
+  <li>مشروع Supabase مفعّل عليه مخطط <span class="ltr">supabase/schema.sql</span>.</li>
+  <li>نشر الدالة السحابية <span class="ltr">supabase/functions/signup</span> بمفتاح الخدمة في إعداداتها.</li>
+</ul>
+
+<h3>خطوات التشغيل</h3>
+<ol>
+  <li><span class="ltr">flutter pub get</span></li>
+  <li>ضبط عنوان Supabase والمفتاح المنشور في <span class="ltr">lib/data/supabase_config.dart</span>.</li>
+  <li><span class="ltr">flutter run</span> للتشغيل، أو <span class="ltr">flutter build apk --release</span> لبناء نسخة التوزيع.</li>
+</ol>
+
+<h3>روابط التسليم</h3>
+<table>
+  <tr><th>البند</th><th>الرابط</th></tr>
+  <tr><td>الكود المصدري (GitHub)</td><td class="ltr">https://github.com/Hesham-Hamdy1/Syanti_app</td></tr>
+  <tr><td>هذا المستند (PDF)</td><td>مرفق مع التسليم</td></tr>
+  <tr><td>العرض التقديمي (PDF)</td><td>مرفق مع التسليم</td></tr>
+  <tr><td>فيديو التجربة</td><td>مرفق مع التسليم</td></tr>
+</table>
+
+<!-- ================= 08 القيود ================= -->
+<h2>08 — القيود والخطوات القادمة</h2>
+
+<h3>قيود النسخة الحالية</h3>
+<table>
+  <tr><th>القيد</th><th>السبب</th><th>الخطوة القادمة</th></tr>
+  <tr><td>إيميلات الاستعادة محدودة</td><td>مزوّد Supabase البنّاء: رسالتان في الساعة ومرسلة لأعضاء المشروع فقط</td><td>ضبط SMTP مخصص ورفع الحدود قبل الاستخدام الحقيقي</td></tr>
+  <tr><td>صورة العربية داخل صف قاعدة البيانات</td><td>بساطة النسخة الحالية وقلة الصور</td><td>الانتقال إلى Supabase Storage عند زيادة الاستخدام</td></tr>
+  <tr><td>لا إشعارات Push</td><td>خارج نطاق الـ MVP</td><td>إشعارات فورية عبر خدمة Push لاحقًا</td></tr>
+  <tr><td>لا مزامنة لحظية بين جهازين</td><td>التطبيق يحدّث البيانات عند الدخول والتنقل والإجراءات</td><td>الاشتراك في تحديثات Realtime عند الحاجة</td></tr>
+  <tr><td>لا حذف حساب</td><td>مؤجل بقرار من الفريق</td><td>شاشة حذف آمنة مع تأكيد</td></tr>
+  <tr><td>ارتفاع حقول الإدخال 37</td><td>مطابقة تصميم Figma</td><td>رفعه إلى 48 في نسخة الوصول</td></tr>
+</table>
+
+<h3>ما تم إنجازه</h3>
+<p>
+انتقل المشروع من نسخة واجهات ببيانات تجريبية إلى تطبيق حقيقي بحسابات وقاعدة بيانات سحابية
+وعزل أمني واختبارات. المستخدم اليوم يستطيع إنشاء حساب، إضافة عربية بصورة، اختيار ورشة، إنشاء
+طلب، ومتابعته حتى سجل الصيانة، وكل حساب معزول عن الآخر.
+</p>
+
+<div class="ok">
+<b>الخلاصة:</b> المشروع يلبي الأجزاء الأربعة المطلوبة في التسليم، ويعمل فعليًا على جهاز
+Android. الخطوة الأهم قبل الإنتاج هي ضبط SMTP مخصص لإيميلات استعادة كلمة المرور.
+</div>
+
+</body>
+</html>
