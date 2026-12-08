@@ -97,6 +97,11 @@ class AppMetrics {
   static const double designWidth = 430.0;
   static const double designHeight = 932.0;
 
+  /// مقاس الجهاز المرجعي اللي التطبيق اتظبط عليه (720x1280 @2x)
+  /// المقياس الموحّد بيستخدمه عشان الشاشات تفضل بنفس النسب على أي جهاز
+  static const double referenceWidth = 360.0;
+  static const double referenceHeight = 640.0;
+
   /// المسافة الجانبية بين المحتوى وحواف الشاشة
   static const double gutter = 17.0;
 

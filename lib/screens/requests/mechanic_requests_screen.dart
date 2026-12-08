@@ -9,6 +9,7 @@ import 'widgets/request_card_widget.dart';
 import 'widgets/request_filter_chip_widget.dart';
 import 'widgets/request_screen_shell_widget.dart';
 import 'widgets/request_section_heading_widget.dart';
+import 'widgets/request_status.dart';
 import 'widgets/request_summary_banner_widget.dart';
 
 class MechanicRequestsScreen extends StatefulWidget {
@@ -19,6 +20,8 @@ class MechanicRequestsScreen extends StatefulWidget {
 }
 
 class _MechanicRequestsScreenState extends State<MechanicRequestsScreen> {
+  RequestStatus? _statusFilter;
+
   List<Map<String, dynamic>> get _requests {
     final String? phone = MockData.currentUser?['phone']?.toString();
     if (phone == null || phone.isEmpty) {
@@ -30,6 +33,23 @@ class _MechanicRequestsScreenState extends State<MechanicRequestsScreen> {
           return request['mechanicPhone']?.toString() == phone;
         })
         .toList();
+  }
+
+  List<Map<String, dynamic>> get _visibleRequests {
+    final RequestStatus? filter = _statusFilter;
+    if (filter == null) {
+      return _requests;
+    }
+
+    return _requests.where((Map<String, dynamic> request) {
+      final RequestStatus status = requestStatusFromValue(request['status']);
+      // المقبول وقيد الصيانة نفس المرحلة من ناحية الميكانيكي
+      if (filter == RequestStatus.accepted) {
+        return status == RequestStatus.accepted ||
+            status == RequestStatus.inProgress;
+      }
+      return status == filter;
+    }).toList();
   }
 
   Future<void> _openRequest(Map<String, dynamic> request) async {
@@ -65,7 +85,7 @@ class _MechanicRequestsScreenState extends State<MechanicRequestsScreen> {
 
   @override
   Widget build(BuildContext context) {
-    final List<Map<String, dynamic>> requests = _requests;
+    final List<Map<String, dynamic>> requests = _visibleRequests;
 
     return RequestScreenShellWidget(
       title: 'طلبات الصيانة',
@@ -74,17 +94,36 @@ class _MechanicRequestsScreenState extends State<MechanicRequestsScreen> {
         children: <Widget>[
           const RequestSummaryBannerWidget(),
           const SizedBox(height: 16),
-          const SingleChildScrollView(
+          SingleChildScrollView(
             scrollDirection: Axis.horizontal,
             child: Row(
               children: <Widget>[
-                RequestFilterChipWidget(label: 'الكل', selected: true),
-                SizedBox(width: 8),
-                RequestFilterChipWidget(label: 'جديدة'),
-                SizedBox(width: 8),
-                RequestFilterChipWidget(label: 'مقبولة'),
-                SizedBox(width: 8),
-                RequestFilterChipWidget(label: 'قيد الصيانة'),
+                RequestFilterChipWidget(
+                  label: 'الكل',
+                  selected: _statusFilter == null,
+                  onTap: () => setState(() => _statusFilter = null),
+                ),
+                const SizedBox(width: 8),
+                RequestFilterChipWidget(
+                  label: 'جديدة',
+                  selected: _statusFilter == RequestStatus.pending,
+                  onTap: () =>
+                      setState(() => _statusFilter = RequestStatus.pending),
+                ),
+                const SizedBox(width: 8),
+                RequestFilterChipWidget(
+                  label: 'مقبولة',
+                  selected: _statusFilter == RequestStatus.accepted,
+                  onTap: () =>
+                      setState(() => _statusFilter = RequestStatus.accepted),
+                ),
+                const SizedBox(width: 8),
+                RequestFilterChipWidget(
+                  label: 'مكتملة',
+                  selected: _statusFilter == RequestStatus.completed,
+                  onTap: () =>
+                      setState(() => _statusFilter = RequestStatus.completed),
+                ),
               ],
             ),
           ),
@@ -94,7 +133,9 @@ class _MechanicRequestsScreenState extends State<MechanicRequestsScreen> {
             Padding(
               padding: const EdgeInsets.only(top: 40),
               child: Text(
-                'مفيش طلبات واردة لحد الآن',
+                _requests.isEmpty
+                    ? 'مفيش طلبات واردة لحد الآن'
+                    : 'مفيش طلبات في القسم ده',
                 textAlign: TextAlign.center,
                 style: AppText.body.copyWith(color: AppColors.textSecondary),
               ),

@@ -1,4 +1,17 @@
+import 'package:flutter/material.dart';
+
 class MockData {
+  // HOME SERVICES
+
+  static const List<Map<String, Object>> mockServices = [
+    {'title': 'تغيير الزيت\nوالفلاتر', 'icon': Icons.water_drop_outlined},
+    {'title': 'البطارية', 'icon': Icons.battery_charging_full},
+    {'title': 'الصيانة الدورية', 'icon': Icons.calendar_month},
+    {'title': 'الإطارات', 'icon': Icons.tire_repair},
+    {'title': 'فحص شامل', 'icon': Icons.search},
+    {'title': 'إصلاح الأعطال', 'icon': Icons.build},
+  ];
+
   // USERS
 
   static List<Map<String, dynamic>> mockUsers = [

@@ -6,6 +6,7 @@ import '../maintenance/notifications_screen.dart';
 import '../requests/mechanics_list_screen.dart';
 import '../requests/my_requests_screen.dart';
 import 'my_cars_screen.dart';
+import 'search_screen.dart';
 
 class HomeScreen extends StatefulWidget {
   const HomeScreen({super.key});
@@ -15,12 +16,6 @@ class HomeScreen extends StatefulWidget {
 }
 
 class _HomeScreenState extends State<HomeScreen> {
-  void _comingSoon(String text) {
-    ScaffoldMessenger.of(context).showSnackBar(
-      SnackBar(content: Text('$text قريباً')),
-    );
-  }
-
   @override
   Widget build(BuildContext context) {
     final user = MockData.currentUser;
@@ -28,15 +23,6 @@ class _HomeScreenState extends State<HomeScreen> {
     final myCars = MockData.mockCars
         .where((car) => car['ownerPhone'] == user?['phone'])
         .toList();
-
-    final services = [
-      {'title': 'تغيير الزيت\nوالفلاتر', 'icon': Icons.water_drop_outlined},
-      {'title': 'البطارية', 'icon': Icons.battery_charging_full},
-      {'title': 'الصيانة الدورية', 'icon': Icons.calendar_month},
-      {'title': 'الإطارات', 'icon': Icons.tire_repair},
-      {'title': 'فحص شامل', 'icon': Icons.search},
-      {'title': 'إصلاح الأعطال', 'icon': Icons.build},
-    ];
 
     return Scaffold(
       body: SafeArea(
@@ -118,7 +104,14 @@ class _HomeScreenState extends State<HomeScreen> {
                 const SizedBox(height: 16),
 
                 InkWell(
-                  onTap: () => _comingSoon('البحث'),
+                  onTap: () {
+                    Navigator.push<void>(
+                      context,
+                      MaterialPageRoute<void>(
+                        builder: (BuildContext context) => const SearchScreen(),
+                      ),
+                    );
+                  },
                   borderRadius: BorderRadius.circular(AppMetrics.radius),
                   child: Container(
                     height: 44,
@@ -245,7 +238,7 @@ class _HomeScreenState extends State<HomeScreen> {
                   mainAxisSpacing: 10,
                   crossAxisSpacing: 10,
                   childAspectRatio: 1.1,
-                  children: services.map((service) {
+                  children: MockData.mockServices.map((service) {
                     return InkWell(
                       onTap: () {
                         Navigator.push<void>(

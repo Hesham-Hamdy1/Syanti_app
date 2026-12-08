@@ -13,6 +13,7 @@ import 'package:syanti_app/screens/mechanic/mechanic_dashboard_screen.dart';
 import 'package:supabase_flutter/supabase_flutter.dart';
 
 import 'theme/app_theme.dart';
+import 'widgets/fixed_design_scaler.dart';
 
 final GlobalKey<NavigatorState> _navigatorKey = GlobalKey<NavigatorState>();
 final GlobalKey<ScaffoldMessengerState> _messengerKey =
@@ -152,7 +153,7 @@ class SyantiApp extends StatelessWidget {
       builder: (BuildContext context, Widget? child) {
         return Directionality(
           textDirection: TextDirection.rtl,
-          child: child ?? const SizedBox.shrink(),
+          child: FixedDesignScaler(child: child ?? const SizedBox.shrink()),
         );
       },
       home: home,
